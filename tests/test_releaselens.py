@@ -62,7 +62,7 @@ class ReleaseLensTests(unittest.TestCase):
 
     def test_web_healthy_demo_returns_a_passing_report(self):
         with TestClient(app) as client:
-            self.assertIn("Ready to ship?", client.get("/").text)
+            self.assertIn("API release comparison", client.get("/").text)
             self.assertEqual(client.get("/static/app.js").status_code, 200)
             self.assertEqual(client.post("/api/experiment", json={"repeats": 25}).status_code, 422)
             response = client.post("/api/experiment", json={"scenario": "healthy", "repeats": 5})

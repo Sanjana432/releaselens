@@ -53,7 +53,7 @@ function render() {
   );
   const contract = byId("contract");
   contract.replaceChildren(
-    element("p", "p95 · " + milliseconds(row.baseline_ms.p95) + " baseline / " + milliseconds(row.candidate_ms.p95) + " candidate"),
+    element("p", "95th percentile · " + milliseconds(row.baseline_ms.p95) + " baseline / " + milliseconds(row.candidate_ms.p95) + " candidate"),
     element("p", row.contract_failures + " response mismatches across " + row.samples + " pairs."),
     ...row.differences.map(difference => element("p", difference)),
   );
@@ -95,7 +95,9 @@ function drawWaterfall(traceIds) {
 
 async function experiment(event) {
   event?.preventDefault();
+  if (runButton.disabled) return;
   runButton.disabled = true;
+  byId("results").setAttribute("aria-busy", "true");
   const scenario = byId("scenario").value;
   const repeats = byId("repeats").valueAsNumber;
   status.textContent = "Running " + repeats + " paired requests per endpoint…";
@@ -118,6 +120,7 @@ async function experiment(event) {
     status.dataset.error = "true";
   } finally {
     runButton.disabled = false;
+    byId("results").setAttribute("aria-busy", "false");
   }
 }
 
