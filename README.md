@@ -43,3 +43,5 @@ The CLI prints a JSON report and exits 1 when the release gate fails. The dashbo
 - Propagate W3C trace context into the fixtures, which emit server and internal OpenTelemetry spans. Inspect the baseline and candidate traces from the pair with the largest latency increase.
 
 The small sample size suits repeatable local smoke checks. This experiment does not model production traffic or establish statistically significant performance changes.
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
